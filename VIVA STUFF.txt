@@ -1,0 +1,23 @@
+1)DEMO->  resizing of line and freehand explain
+	  tell enthusiastically about the width implementation for selecting the line or freehand to move
+	  tell about that when delete and undo, the figure comes at the same height or tell it comes at the same opposition in the array
+2)WORKFLOW->update is cool
+	    drawing occurs by temp shape, we draw tempshape also during paint event->canvas.cpp
+UNIQUE pointer used in COMMAND and GRAPHICOBJECT
+WHEN i release the mouse after making or resizing or moving a shape, my interface call the pushcommand, which basically adds the type of command i want in undo stack as the latest one, also clears the redo stack , and executes the command immediately
+undo stack->when undo done, it calls the undo function, so it takes the last added command and MY COMMAND decision is as though it saves the original and the final configuration ,so it does so
+all types of commands are there in mouse release except delete
+in case of DELETE command->if(!shape) means , the current ownership is with the vector of shapes not with the stack
+				if(shape) in undo means it has the ownership and inserts shape at same index ie same height etc
+for resizing , start point is used which is made on mouse pressing by event->pos()
+
+TYPING ->mouse press , 1)checks if typing,if yes->sends  adds the text command, 2)checks if selection ->subpart->handles inside etc, if not selected->and pressed random place, 
+now it checks if type tool selected and then if its freehand too as some things need to be done in both these like addpoints and 
+
+
+COMMAND ->addshape, moveshape, style, resize, delete
+TYPING->first mousepress, then keypress event  then if clicked on screen again , pushed addshape command, ends on enter , backspace, escape
+
+svg->kind of polygon, hexagon special, because vx vy needed anyways
+
+
